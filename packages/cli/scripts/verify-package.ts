@@ -341,7 +341,7 @@ try {
   await writeFile(irPath, `${JSON.stringify(schema)}\n`);
 
   // Intentionally different from Contexture's pinned development Convex version.
-  const consumerConvexVersion = '1.31.7';
+  const consumerConvexVersion = '1.51.1';
   await run(
     node,
     [
