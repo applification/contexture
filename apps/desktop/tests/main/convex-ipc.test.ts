@@ -19,7 +19,7 @@ describe('Convex version IPC helpers', () => {
     await mkdir(appDir, { recursive: true });
     await writeFile(
       join(appDir, 'package.json'),
-      JSON.stringify({ dependencies: { convex: '^1.39.1' } }),
+      JSON.stringify({ dependencies: { convex: '^1.51.2' } }),
       'utf8',
     );
 
@@ -28,8 +28,8 @@ describe('Convex version IPC helpers', () => {
     });
 
     expect(result).toMatchObject({
-      emitterVersion: '1.39.1',
-      targetVersion: '^1.39.1',
+      emitterVersion: '1.51.2',
+      targetVersion: '^1.51.2',
       status: 'ok',
     });
   });
@@ -49,7 +49,7 @@ describe('Convex version IPC helpers', () => {
     });
 
     expect(result).toMatchObject({
-      emitterVersion: '1.39.1',
+      emitterVersion: '1.51.2',
       targetVersion: '1.37.0',
       status: 'mismatch',
     });
@@ -62,7 +62,7 @@ describe('Convex version IPC helpers', () => {
     await writeFile(join(dir, 'package.json'), JSON.stringify({}), 'utf8');
     await writeFile(
       join(convexPackageDir, 'package.json'),
-      JSON.stringify({ dependencies: { convex: '^1.39.1' } }),
+      JSON.stringify({ dependencies: { convex: '^1.51.2' } }),
       'utf8',
     );
     await writeFile(
@@ -80,7 +80,7 @@ describe('Convex version IPC helpers', () => {
     });
 
     expect(result).toMatchObject({
-      targetVersion: '^1.39.1',
+      targetVersion: '^1.51.2',
       targetPackagePath: join(convexPackageDir, 'package.json'),
       status: 'ok',
     });
